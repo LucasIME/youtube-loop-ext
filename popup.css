@@ -1,0 +1,60 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #1f1f1f;
+  color: #f1f1f1;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+}
+
+.popup {
+  width: 240px;
+  padding: 14px 16px;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ff5c8a;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.hint {
+  margin: 0 0 12px 0;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.toggle {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #444;
+  background: #303030;
+  color: #f1f1f1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle.on {
+  background: #2ecc71;
+  border-color: #2ecc71;
+  color: #1f1f1f;
+}
+
+.toggle.off {
+  background: #ff5c8a;
+  border-color: #ff5c8a;
+  color: #1f1f1f;
+}
+
+.status {
+  margin: 10px 0 0 0;
+  color: #888;
+  font-size: 11px;
+  min-height: 14px;
+}

@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "MyLoop",
+  "version": "0.1.0",
+  "description": "Loop sections of YouTube videos at adjustable speed for guitar practice.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "myloop@local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "MyLoop",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

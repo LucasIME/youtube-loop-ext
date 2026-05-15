@@ -1,0 +1,161 @@
+/* MyLoop — YouTube practice loops */
+
+/* ---------- In-page panel ---------- */
+.myloop-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: #1f1f1f;
+  color: #f1f1f1;
+  border: 1px solid #303030;
+  border-radius: 12px;
+  font-family: "Roboto", "YouTube Noto", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.myloop-panel__brand {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ff5c8a;
+  margin-right: 4px;
+}
+
+.myloop-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.myloop-label {
+  color: #aaa;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.myloop-time {
+  font-variant-numeric: tabular-nums;
+  min-width: 56px;
+  display: inline-block;
+  padding: 2px 6px;
+  background: #2a2a2a;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.myloop-time--input {
+  width: 72px;
+  font: inherit;
+  color: #f1f1f1;
+  border: 1px solid #303030;
+  outline: none;
+  caret-color: #ff5c8a;
+}
+.myloop-time--input:hover { border-color: #444; }
+.myloop-time--input:focus { border-color: #ff5c8a; background: #232323; }
+.myloop-time--input::placeholder { color: #666; }
+
+.myloop-btn {
+  background: #303030;
+  color: #f1f1f1;
+  border: 1px solid #444;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.myloop-btn:hover { background: #3a3a3a; }
+.myloop-btn:active { background: #444; }
+
+.myloop-btn--primary {
+  background: #ff5c8a;
+  color: #1f1f1f;
+  border-color: #ff5c8a;
+  font-weight: 600;
+}
+.myloop-btn--primary:hover { background: #ff7aa0; border-color: #ff7aa0; }
+
+.myloop-btn--active {
+  background: #2ecc71;
+  border-color: #2ecc71;
+  color: #1f1f1f;
+  font-weight: 600;
+}
+.myloop-btn--active:hover { background: #44d784; border-color: #44d784; }
+
+.myloop-slider {
+  width: 160px;
+  accent-color: #ff5c8a;
+  vertical-align: middle;
+}
+
+.myloop-speed-readout {
+  font-variant-numeric: tabular-nums;
+  min-width: 42px;
+  display: inline-block;
+  text-align: right;
+}
+
+.myloop-divider {
+  width: 1px;
+  height: 22px;
+  background: #303030;
+}
+
+/* ---------- Progress bar overlay ---------- */
+.myloop-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.myloop-region {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 92, 138, 0.28);
+  border-left: 2px solid rgba(255, 92, 138, 0.9);
+  border-right: 2px solid rgba(255, 92, 138, 0.9);
+  pointer-events: none;
+}
+
+/* The visible flag and a transparent wider hit area underneath. */
+.myloop-handle {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  width: 18px;
+  transform: translateX(-50%);
+  background: transparent;
+  cursor: ew-resize;
+  pointer-events: auto;
+  z-index: 70; /* above YT's scrubber thumb (~50) */
+  touch-action: none;
+}
+
+/* The visible bar — sits centered inside the wider hit area. */
+.myloop-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%);
+  background: #ff5c8a;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.myloop-handle:hover::before { background: #ff7aa0; }
+.myloop-handle--dragging::before { background: #ff90b3; }
